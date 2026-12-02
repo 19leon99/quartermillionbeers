@@ -38,7 +38,15 @@ NAMEN = {
     "Jonas ⚜️": "Jonas",
     "Lasse B": "Lasse",
     "Stefan M": "Stefan",
+    "Luca": "Luca N",
+    "Luca N": "Luca N",
+    "Luca Kemper": "Luca K",
+    "Luca K": "Luca K",
+    "Tobi Daum": "Tobi",
 }
+
+# Alte Namen in daten/posts.json, die beim nächsten Lauf umbenannt werden
+UMBENANNT = {"Luca": "Luca N"}
 
 def name(absender):
     return NAMEN.get(absender, absender.split()[0])
@@ -319,6 +327,9 @@ def korrekturen_anwenden(posts, pfad):
 def main(export, ziel, ersetzen=False):
     ziel = Path(ziel)
     bisher = json.loads(ziel.read_text(encoding="utf-8")) if ziel.exists() else []
+
+    for b in bisher:
+        b["person"] = UMBENANNT.get(b["person"], b["person"])
 
     nachrichten = lies_export(export)
     posts = zu_posts(nachrichten)
