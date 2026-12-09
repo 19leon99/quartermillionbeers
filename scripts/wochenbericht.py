@@ -8,7 +8,7 @@ Mit Datum wird die Woche genommen, in der dieses Datum liegt.
 
 Gezählt wird genau wie auf der Website (index.html):
 - Biere der Gruppe (Woche, Abend, Tagesrekord): Summe von `biere_im_bild`
-- Biere pro Person (Top 3, ewige Bestenliste, Aufsteiger, Einzelrekord):
+- Biere pro Person (Top 3, Wechsel in der ewigen Top 3, Einzelrekord):
   Anzahl der Bier-Posts
 - Zählerstand und Meilensteine: korrigierte Nummer `nummer_korr`
 - Serien: Partytage am Stück mit mindestens einem Bier-Post
@@ -155,20 +155,11 @@ def bericht(posts, montag):
     zeilen.append(f"• Zählerstand: *{zahl(stand)}* – noch {zahl(ZIEL - stand)} bis zur "
                   f"Viertelmillion ({komma(stand / ZIEL * 100, 2)} %)")
 
-    # Top 3 der Woche und ewige Bestenliste (Bier-Posts je Person)
+    # Top 3 der Woche (Bier-Posts je Person); ewige Bestenliste nur für den Top-3-Wechsel
     person_woche = pro_person(diese)
     zeilen.append("• Top 3: " + ", ".join(
         f"{MEDAILLEN[i]} {n} ({v})" for i, (n, v) in enumerate(rangliste(person_woche)[:3])))
     ewig, ewig_vorher = pro_person(bis_jetzt), pro_person(davor)
-    zeilen.append("• Ewige Bestenliste: " + ", ".join(
-        f"{MEDAILLEN[i]} {n} ({zahl(v)})" for i, (n, v) in enumerate(rangliste(ewig)[:3])))
-
-    # Aufsteiger: größtes Plus gegenüber der Vorwoche
-    person_vor = pro_person([p for p in posts if p["woche"] == vorwoche])
-    plus = {n: v - person_vor[n] for n, v in person_woche.items()}
-    n, d = min(plus.items(), key=lambda x: (-x[1], -person_woche[x[0]], x[0]))
-    if d > 0:
-        zeilen.append(f"• 📈 Aufsteiger der Woche: {n} ({person_vor[n]} → {person_woche[n]}, +{d})")
 
     # Stärkster Abend (wie „Biere pro Tag“)
     pro_tag = gruppe(diese, "partytag")
@@ -197,13 +188,6 @@ def bericht(posts, montag):
     zeilen += laufende_serien(bis_jetzt, sonntag)
     # -----------------------------------------------------------------------
 
-    # Wer war dabei, wer ist neu
-    neu = sorted(set(person_woche) - set(ewig_vorher))
-    zeile = f"• 👥 {len(person_woche)} Leute haben mitgetrunken"
-    if neu:
-        zeile += f" – neu dabei: {', '.join(neu)} 👋"
-    zeilen.append(zeile)
-
     # Meilensteine dieser Woche
     zeilen += meilensteine(bis_jetzt, woche)
 
@@ -214,7 +198,7 @@ def bericht(posts, montag):
     ende = datetime.fromisoformat(bis_jetzt[-1]["zeit"]).replace(tzinfo=berlin)
     pro_tag_schnitt = stand / ((ende.timestamp() - start.timestamp()) / 86400)
     ankunft = datetime.fromtimestamp(start.timestamp() + ZIEL / pro_tag_schnitt * 86400, berlin)
-    zeilen.append(f"• ⏳ Prognose: Die Viertelmillion ist am {ankunft:%d.%m.%Y} voll. Da geht noch was!")
+    zeilen.append(f"• ⏳ Prognose: Die Viertelmillion ist am {ankunft:%d.%m.%Y} voll.")
 
     return "\n".join(zeilen)
 
