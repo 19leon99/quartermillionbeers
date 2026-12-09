@@ -8,7 +8,7 @@ Mit Datum wird die Woche genommen, in der dieses Datum liegt.
 
 Gezählt wird genau wie auf der Website (index.html):
 - Biere der Gruppe (Woche, Abend, Tagesrekord): Summe von `biere_im_bild`
-- Biere pro Person (Top 3, Wechsel in der ewigen Top 3, Einzelrekord):
+- Biere pro Person (Top 3, Wechsel in der ewigen Top 3, Rekordtage):
   Anzahl der Bier-Posts
 - Zählerstand und Meilensteine: korrigierte Nummer `nummer_korr`
 - Serien: Partytage am Stück mit mindestens einem Bier-Post
@@ -173,26 +173,15 @@ def bericht(posts, montag):
     if tage_vorher and menge > max(tage_vorher.values()):
         zeilen.append(f"• 🏆 *Neuer Tagesrekord:* {label[tag]} mit {zahl(menge)} Bier "
                       f"(bisher {zahl(max(tage_vorher.values()))})")
-    # Neuer Einzelrekord (wie „Rekordtage“: Bier-Posts einer Person an einem Partytag)
-    einzel_vorher = Counter((p["person"], p["partytag"]) for p in davor)
-    einzel = Counter((p["person"], p["partytag"]) for p in diese)
-    (n, t), v = min(einzel.items(), key=lambda x: (-x[1], x[0][1], x[0][0]))
-    if einzel_vorher and v > max(einzel_vorher.values()):
-        zeilen.append(f"• 🏆 *Neuer Einzelrekord:* {n} mit {v} Bier an einem Abend ({label[t]}, "
-                      f"bisher {max(einzel_vorher.values())})")
-    # Persönlicher Tagesrekord: jemand übertrifft seinen eigenen besten Abend
-    # (nur Leute, die schon vor dieser Woche dabei waren)
-    beste_vorher = Counter()
-    for (person, _), v in einzel_vorher.items():
-        beste_vorher[person] = max(beste_vorher[person], v)
-    persoenlich = {}
-    for (person, t), v in einzel.items():
-        if person in beste_vorher and v > beste_vorher[person] and v > persoenlich.get(person, (0, ""))[0]:
-            persoenlich[person] = (v, t)
-    if persoenlich:
-        teile = [f"{person} mit {v} Bier ({label[t][:2]}, bisher {beste_vorher[person]})"
-                 for person, (v, t) in sorted(persoenlich.items(), key=lambda x: (-x[1][0], x[0]))]
-        zeilen.append("• 💪 *Persönlicher Tagesrekord:* " + ", ".join(teile))
+    # Neu in den „Rekordtagen“ (Top 5 der meisten Bier-Posts einer Person an einem Tag,
+    # gleiche Sortierung wie auf der Website: Anzahl absteigend, bei Gleichstand früherer Tag zuerst)
+    rekordtage = Counter((p["person"], p["partytag"]) for p in bis_jetzt)
+    top5 = sorted(rekordtage.items(), key=lambda x: (-x[1], x[0][1]))[:5]
+    neu_drin = [(platz, n, t, v) for platz, ((n, t), v) in enumerate(top5, 1) if t in label]
+    if neu_drin:
+        teile = [f"{n} mit {v} Bier am {label[t]} (Platz {platz})" for platz, n, t, v in neu_drin]
+        titel = "Neuer Rekordtag" if len(teile) == 1 else "Neue Rekordtage"
+        zeilen.append(f"• 🏆 *{titel}:* " + ", ".join(teile))
     # Wechsel in der ewigen Top 3
     wechsel = top3_wechsel(ewig_vorher, ewig)
     if wechsel:
