@@ -6,9 +6,17 @@ Ohne Datum wird die letzte abgeschlossene Kalenderwoche (Mo–So) genommen,
 gezählt nach „Partytag“ (Bier bis 6 Uhr früh zählt zum Vorabend).
 Mit Datum wird die Woche genommen, in der dieses Datum liegt.
 
+Gezählt wird genau wie auf der Website (index.html):
+- Biere der Gruppe (Woche, Abend, Tagesrekord): Summe von `biere_im_bild`
+- Biere pro Person (Top 3, ewige Bestenliste, Aufsteiger, Einzelrekord):
+  Anzahl der Bier-Posts
+- Zählerstand und Meilensteine: korrigierte Nummer `nummer_korr`
+- Serien: Partytage am Stück mit mindestens einem Bier-Post
+- Prognose: Zählerstand geteilt durch die Zeit seit dem ersten Post
+
 Der Text wird ausgegeben und – im GitHub-Actions-Lauf – als kopierbarer
 Block in die Zusammenfassung des Laufs geschrieben ($GITHUB_STEP_SUMMARY).
-Formatierung mit *fett* und _kursiv_ wie in WhatsApp.
+Formatierung mit *fett* wie in WhatsApp.
 """
 
 import json
@@ -21,32 +29,48 @@ from zoneinfo import ZoneInfo
 
 ZIEL = 250_000
 MEILENSTEIN_ALLE = 500
-SERIEN_TOP = 3  # aktive Tagesserie melden, wenn sie zu den Top 3 der längsten gehört
+SERIEN_TOP = 3  # laufende Tagesserie melden, wenn sie zu den Top 3 der längsten gehört
 MEDAILLEN = ["🥇", "🥈", "🥉"]
-TAGESWECHSEL = 6
-WOCHENTAGE = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"]
 
 
 def zahl(n):
     return f"{n:,}".replace(",", ".")
 
 
+def komma(x, stellen):
+    return f"{x:.{stellen}f}".replace(".", ",")
+
+
 def uhrzeit(post):
     return post["zeit"][11:16]
 
 
-def top3_wechsel(posts, woche, ewig):
+def gruppe(ps, schluessel):
+    """Biere der Gruppe je Schlüssel – wie auf der Website: Summe biere_im_bild."""
+    c = Counter()
+    for p in ps:
+        c[p[schluessel]] += int(p["biere_im_bild"])
+    return c
+
+
+def pro_person(ps):
+    """Biere je Person – wie auf der Website: Anzahl der Bier-Posts."""
+    return Counter(p["person"] for p in ps)
+
+
+def rangliste(c):
+    # gleiche Sortierung wie die Website: absteigend, bei Gleichstand alphabetisch
+    return sorted(c.items(), key=lambda x: (-x[1], x[0]))
+
+
+def top3_wechsel(vorher, jetzt):
     """Meldung, wenn sich die ewige Top 3 gegenüber der Vorwoche verändert hat."""
-    vorher = Counter()
-    for p in posts:
-        if p["woche"] < woche:
-            vorher[p["person"]] += int(p["biere_gezaehlt"])
     if not vorher:
-        return ""
-    alt = [n for n, _ in vorher.most_common(3)]
-    neu = [n for n, _ in ewig.most_common(3)]
+        return None
+    alt = [n for n, _ in rangliste(vorher)[:3]]
+    neu = [n for n, _ in rangliste(jetzt)[:3]]
     if alt == neu:
-        return ""
+        return None
     teile = []
     for platz, n in enumerate(neu, 1):
         if n not in alt:
@@ -60,37 +84,46 @@ def top3_wechsel(posts, woche, ewig):
     return "• 🔄 *Wechsel in der ewigen Top 3:* " + ", ".join(teile)
 
 
-def tagesserien(posts, bis):
-    """Pro Person die längste Serie an Abenden am Stück und die aktuelle Serie bis `bis`."""
+def laufende_serien(ps, bis):
+    """Laufende Tagesserien, die zu den Top 3 der längsten gehören (Logik wie „Längste Serie“)."""
     tage = defaultdict(set)
-    for p in posts:
-        t = date.fromisoformat(p["partytag"])
-        if t <= bis:
-            tage[p["person"]].add(t)
-    laengste, aktuell = {}, {}
+    for p in ps:
+        tage[p["person"]].add(date.fromisoformat(p["partytag"]))
+    beste, live = {}, {}
     for n, ts in tage.items():
-        beste = k = 0
-        vorher = None
-        for t in sorted(ts):
-            k = k + 1 if vorher and t - vorher == timedelta(days=1) else 1
-            beste = max(beste, k)
-            vorher = t
-        laengste[n] = beste
-        aktuell[n] = k if vorher == bis else 0  # läuft nur, wenn der letzte Abend der Sonntag war
-    return laengste, aktuell
-
-
-def aktive_serien(posts, sonntag):
-    """Meldung, wenn jemand aus den Top 3 der längsten Tagesserien seine Serie noch ausbaut."""
-    laengste, aktuell = tagesserien(posts, sonntag)
-    rangliste = sorted(laengste.items(), key=lambda x: -x[1])
-    grenze = rangliste[min(SERIEN_TOP, len(rangliste)) - 1][1] if rangliste else 0
+        ts = sorted(ts)
+        k, laengste = 1, 1
+        for a, b in zip(ts, ts[1:]):
+            k = k + 1 if b - a == timedelta(days=1) else 1
+            laengste = max(laengste, k)
+        beste[n] = laengste
+        if ts[-1] == bis and k >= 2:
+            live[n] = k
+    werte = sorted(beste.values(), reverse=True)
+    grenze = werte[min(SERIEN_TOP, len(werte)) - 1]
     zeilen = []
-    for n, k in sorted(aktuell.items(), key=lambda x: -x[1]):
-        if k >= 2 and k == laengste[n] and k >= grenze:
-            platz = 1 + sum(1 for m, v in laengste.items() if v > k)
-            zeilen.append(f"• 🔥 *Serie läuft:* {n} ist seit {k} Abenden am Stück dabei – "
+    for n, k in sorted(live.items(), key=lambda x: (-x[1], x[0])):
+        if k == beste[n] and k >= grenze:
+            platz = 1 + sum(1 for v in beste.values() if v > k)
+            zeilen.append(f"• 🔥 *Serie läuft:* {n} ist seit {k} Tagen am Stück dabei – "
                           f"Platz {platz} der längsten Serien und noch nicht gerissen!")
+    return zeilen
+
+
+def meilensteine(ps, woche):
+    """Wie „Meilensteine“ auf der Website: erstes Bier der Urliste mit Nummer ≥ 500, 1.000, …"""
+    urliste = []
+    for p in ps:
+        b, k = int(p["biere_im_bild"]), int(p["nummer_korr"])
+        for i in range(b):
+            urliste.append((k - b + 1 + i, p))
+    hoechste = max((nr for nr, _ in urliste), default=0)
+    zeilen = []
+    for m in range(MEILENSTEIN_ALLE, hoechste + 1, MEILENSTEIN_ALLE):
+        treffer = next((p for nr, p in urliste if nr >= m), None)
+        if treffer and treffer["woche"] == woche:
+            zeilen.append(f"• 🎯 Bier Nr. {zahl(m)} ging an {treffer['person']} "
+                          f"({treffer['tag_label'][:2]} {uhrzeit(treffer)} Uhr)")
     return zeilen
 
 
@@ -98,128 +131,90 @@ def bericht(posts, montag):
     sonntag = montag + timedelta(days=6)
     kw = montag.isocalendar().week
     woche = montag.isoformat()
+    vorwoche = (montag - timedelta(days=7)).isoformat()
 
-    pro_woche = Counter()
-    for p in posts:
-        pro_woche[p["woche"]] += int(p["biere_gezaehlt"])
+    bis_jetzt = [p for p in posts if p["woche"] <= woche]   # Stand am Ende der Woche
+    davor = [p for p in posts if p["woche"] < woche]        # Stand am Ende der Vorwoche
     diese = [p for p in posts if p["woche"] == woche]
-    summe = pro_woche[woche]
 
     kopf = f"🍺 *Quarter Million Beers – KW {kw}* ({montag:%d.%m.}–{sonntag:%d.%m.})"
     if not diese:
         return f"{kopf}\n\nDiese Woche kein einziges Bier gepostet. Alles okay bei euch? 🥲"
-
     zeilen = [kopf, ""]
 
-    # Bier der Woche + Vergleich mit Vorwoche, Rekord
-    vorwoche = pro_woche[(montag - timedelta(days=7)).isoformat()]
-    vergleich = ""
-    if vorwoche:
-        diff = (summe - vorwoche) / vorwoche * 100
-        vergleich = f" (Vorwoche {zahl(vorwoche)}, {diff:+.0f} %)"
+    # Biere der Woche, Vergleich mit Vorwoche, Wochenrekord (wie „Biere pro Woche“)
+    pro_woche = gruppe(bis_jetzt, "woche")
+    summe, vor = pro_woche[woche], pro_woche[vorwoche]
+    vergleich = f" (Vorwoche {zahl(vor)}, {(summe - vor) / vor * 100:+.0f} %)" if vor else ""
     frueher = [v for w, v in pro_woche.items() if w < woche]
     rekord = " 🏆 *Wochenrekord!*" if frueher and summe > max(frueher) else ""
     zeilen.append(f"• *{zahl(summe)} Bier* diese Woche{vergleich}{rekord}")
 
-    # Zählerstand und Fortschritt
-    stand = int(diese[-1]["nummer_korr"])
-    prozent = f"{stand / ZIEL * 100:.1f}".replace(".", ",")
+    # Zählerstand (wie „Fortschritt zum Ziel“)
+    stand = int(bis_jetzt[-1]["nummer_korr"])
     zeilen.append(f"• Zählerstand: *{zahl(stand)}* – noch {zahl(ZIEL - stand)} bis zur "
-                  f"Viertelmillion ({prozent} %)")
+                  f"Viertelmillion ({komma(stand / ZIEL * 100, 2)} %)")
 
-    # Top 3
-    pro_person = Counter()
-    for p in diese:
-        pro_person[p["person"]] += int(p["biere_gezaehlt"])
-    top = pro_person.most_common(3)
-    zeilen.append("• Top 3: " + ", ".join(f"{MEDAILLEN[i]} {n} ({v})" for i, (n, v) in enumerate(top)))
-
-    # Ewige Bestenliste seit dem Start (bis Ende dieser Woche)
-    ewig = Counter()
-    for p in posts:
-        if p["woche"] <= woche:
-            ewig[p["person"]] += int(p["biere_gezaehlt"])
+    # Top 3 der Woche und ewige Bestenliste (Bier-Posts je Person)
+    person_woche = pro_person(diese)
+    zeilen.append("• Top 3: " + ", ".join(
+        f"{MEDAILLEN[i]} {n} ({v})" for i, (n, v) in enumerate(rangliste(person_woche)[:3])))
+    ewig, ewig_vorher = pro_person(bis_jetzt), pro_person(davor)
     zeilen.append("• Ewige Bestenliste: " + ", ".join(
-        f"{MEDAILLEN[i]} {n} ({zahl(v)})" for i, (n, v) in enumerate(ewig.most_common(3))))
-    wechsel = top3_wechsel(posts, woche, ewig)
+        f"{MEDAILLEN[i]} {n} ({zahl(v)})" for i, (n, v) in enumerate(rangliste(ewig)[:3])))
 
     # Aufsteiger: größtes Plus gegenüber der Vorwoche
-    vor = Counter()
-    vorwoche_key = (montag - timedelta(days=7)).isoformat()
-    for p in posts:
-        if p["woche"] == vorwoche_key:
-            vor[p["person"]] += int(p["biere_gezaehlt"])
-    plus = {n: v - vor[n] for n, v in pro_person.items()}
-    if plus:
-        n, d = max(plus.items(), key=lambda x: (x[1], pro_person[x[0]]))
-        if d > 0:
-            zeilen.append(f"• 📈 Aufsteiger der Woche: {n} ({vor[n]} → {pro_person[n]}, +{d})")
+    person_vor = pro_person([p for p in posts if p["woche"] == vorwoche])
+    plus = {n: v - person_vor[n] for n, v in person_woche.items()}
+    n, d = min(plus.items(), key=lambda x: (-x[1], -person_woche[x[0]], x[0]))
+    if d > 0:
+        zeilen.append(f"• 📈 Aufsteiger der Woche: {n} ({person_vor[n]} → {person_woche[n]}, +{d})")
 
-    # Stärkster Abend
-    pro_tag = Counter()
-    label = {}
-    for p in diese:
-        pro_tag[p["partytag"]] += int(p["biere_gezaehlt"])
-        label[p["partytag"]] = p["tag_label"]
-    tag, menge = pro_tag.most_common(1)[0]
+    # Stärkster Abend (wie „Biere pro Tag“)
+    pro_tag = gruppe(diese, "partytag")
+    label = {p["partytag"]: p["tag_label"] for p in diese}
+    tag, menge = rangliste(pro_tag)[0]
     zeilen.append(f"• Stärkster Abend: {label[tag]} mit {zahl(menge)} Bier")
 
-    # --- Nur wenn es passiert: neue Tagesrekorde -------------------------
-    tage_vorher = Counter()
-    person_abend_vorher = Counter()
-    for p in posts:
-        if p["woche"] < woche:
-            tage_vorher[p["partytag"]] += int(p["biere_gezaehlt"])
-            person_abend_vorher[(p["person"], p["partytag"])] += int(p["biere_gezaehlt"])
-    if tage_vorher:
-        alt_rekord = max(tage_vorher.values())
-        if menge > alt_rekord:
-            zeilen.append(f"• 🏆 *Neuer Tagesrekord:* {label[tag]} mit {zahl(menge)} Bier "
-                          f"(bisher {zahl(alt_rekord)})")
-        person_abend = Counter()
-        for p in diese:
-            person_abend[(p["person"], p["partytag"])] += int(p["biere_gezaehlt"])
-        (n, t), v = person_abend.most_common(1)[0]
-        alt_einzel = max(person_abend_vorher.values())
-        if v > alt_einzel:
-            zeilen.append(f"• 🏆 *Neuer Einzelrekord:* {n} mit {v} Bier an einem Abend ({label[t]}, "
-                          f"bisher {alt_einzel})")
-
-    # --- Nur wenn es passiert: Wechsel in der ewigen Top 3 --------------
+    # --- Nur wenn es passiert ---------------------------------------------
+    # Neuer Tagesrekord der Gruppe
+    tage_vorher = gruppe(davor, "partytag")
+    if tage_vorher and menge > max(tage_vorher.values()):
+        zeilen.append(f"• 🏆 *Neuer Tagesrekord:* {label[tag]} mit {zahl(menge)} Bier "
+                      f"(bisher {zahl(max(tage_vorher.values()))})")
+    # Neuer Einzelrekord (wie „Rekordtage“: Bier-Posts einer Person an einem Partytag)
+    einzel_vorher = Counter((p["person"], p["partytag"]) for p in davor)
+    einzel = Counter((p["person"], p["partytag"]) for p in diese)
+    (n, t), v = min(einzel.items(), key=lambda x: (-x[1], x[0][1], x[0][0]))
+    if einzel_vorher and v > max(einzel_vorher.values()):
+        zeilen.append(f"• 🏆 *Neuer Einzelrekord:* {n} mit {v} Bier an einem Abend ({label[t]}, "
+                      f"bisher {max(einzel_vorher.values())})")
+    # Wechsel in der ewigen Top 3
+    wechsel = top3_wechsel(ewig_vorher, ewig)
     if wechsel:
         zeilen.append(wechsel)
-
-    # --- Nur wenn es passiert: aktive Tagesserie unter den längsten ------
-    zeilen += aktive_serien(posts, sonntag)
+    # Laufende Tagesserie unter den längsten
+    zeilen += laufende_serien(bis_jetzt, sonntag)
+    # -----------------------------------------------------------------------
 
     # Wer war dabei, wer ist neu
-    leute = set(pro_person)
-    vorher_dabei = {p["person"] for p in posts if p["woche"] < woche}
-    neu = sorted(leute - vorher_dabei)
-    zeile = f"• 👥 {len(leute)} Leute haben mitgetrunken"
+    neu = sorted(set(person_woche) - set(ewig_vorher))
+    zeile = f"• 👥 {len(person_woche)} Leute haben mitgetrunken"
     if neu:
         zeile += f" – neu dabei: {', '.join(neu)} 👋"
     zeilen.append(zeile)
 
-    # Meilensteine (jede volle 500), mit dem Post, der sie geknackt hat
-    davor = [p for p in posts if p["woche"] < woche]
-    alt = int(davor[-1]["nummer_korr"]) if davor else 0
-    for p in diese:
-        neu_stand = int(p["nummer_korr"])
-        m = (alt // MEILENSTEIN_ALLE + 1) * MEILENSTEIN_ALLE
-        while alt < m <= neu_stand:
-            zeilen.append(f"• 🎯 Bier Nr. {zahl(m)} ging an {p['person']} ({p['tag_label'][:2]} {uhrzeit(p)} Uhr)")
-            m += MEILENSTEIN_ALLE
-        alt = max(alt, neu_stand)
+    # Meilensteine dieser Woche
+    zeilen += meilensteine(bis_jetzt, woche)
 
-    # Hochrechnung aus den letzten 4 Wochen
-    letzte4 = [pro_woche[(montag - timedelta(days=7 * i)).isoformat()] for i in range(4)]
-    tempo = sum(letzte4) / 4
-    if tempo > 0:
-        wochen = (ZIEL - stand) / tempo
-        ankunft = sonntag + timedelta(weeks=wochen)
-        zeilen.append(f"• ⏳ Bei dem Tempo (Ø {zahl(round(tempo))} pro Woche) ist die Viertelmillion "
-                      f"im Jahr {ankunft.year} voll. Da geht noch was!")
+    # Prognose wie auf der Website: Zählerstand / Zeit seit dem ersten Post
+    # (Berliner Zeit inkl. Sommerzeit, wie im Browser)
+    berlin = ZoneInfo("Europe/Berlin")
+    start = datetime.fromisoformat(posts[0]["zeit"]).replace(tzinfo=berlin)
+    ende = datetime.fromisoformat(bis_jetzt[-1]["zeit"]).replace(tzinfo=berlin)
+    pro_tag_schnitt = stand / ((ende.timestamp() - start.timestamp()) / 86400)
+    ankunft = datetime.fromtimestamp(start.timestamp() + ZIEL / pro_tag_schnitt * 86400, berlin)
+    zeilen.append(f"• ⏳ Prognose: Die Viertelmillion ist am {ankunft:%d.%m.%Y} voll. Da geht noch was!")
 
     return "\n".join(zeilen)
 

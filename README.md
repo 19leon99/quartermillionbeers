@@ -49,5 +49,5 @@ In `daten/korrekturen.json` (wird bei jedem Lauf angewendet):
 - `daten/posts.json` – alle gezählten Bier-Posts
 - `scripts/update.py` – liest den Export und hängt neue Posts an
 - `scripts/build.py` – schreibt `posts.json` in die Website
-- `scripts/wochenbericht.py` – Wochenrückblick für die WhatsApp-Gruppe (Top 3, ewige Bestenliste, Aufsteiger; Rekorde, Top-3-Wechsel und laufende Tagesserien nur, wenn es passiert)
+- `scripts/wochenbericht.py` – Wochenrückblick für die WhatsApp-Gruppe (zählt genau wie die Website)
 - `.github/workflows/update.yml` – der automatische Ablauf
