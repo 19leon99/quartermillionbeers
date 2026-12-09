@@ -180,6 +180,19 @@ def bericht(posts, montag):
     if einzel_vorher and v > max(einzel_vorher.values()):
         zeilen.append(f"• 🏆 *Neuer Einzelrekord:* {n} mit {v} Bier an einem Abend ({label[t]}, "
                       f"bisher {max(einzel_vorher.values())})")
+    # Persönlicher Tagesrekord: jemand übertrifft seinen eigenen besten Abend
+    # (nur Leute, die schon vor dieser Woche dabei waren)
+    beste_vorher = Counter()
+    for (person, _), v in einzel_vorher.items():
+        beste_vorher[person] = max(beste_vorher[person], v)
+    persoenlich = {}
+    for (person, t), v in einzel.items():
+        if person in beste_vorher and v > beste_vorher[person] and v > persoenlich.get(person, (0, ""))[0]:
+            persoenlich[person] = (v, t)
+    if persoenlich:
+        teile = [f"{person} mit {v} Bier ({label[t][:2]}, bisher {beste_vorher[person]})"
+                 for person, (v, t) in sorted(persoenlich.items(), key=lambda x: (-x[1][0], x[0]))]
+        zeilen.append("• 💪 *Persönlicher Tagesrekord:* " + ", ".join(teile))
     # Wechsel in der ewigen Top 3
     wechsel = top3_wechsel(ewig_vorher, ewig)
     if wechsel:
