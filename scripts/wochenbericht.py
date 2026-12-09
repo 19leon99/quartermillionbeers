@@ -21,7 +21,6 @@ from zoneinfo import ZoneInfo
 
 ZIEL = 250_000
 MEILENSTEIN_ALLE = 500
-SEITE = "https://19leon99.github.io/quartermillionbeers/"
 MEDAILLEN = ["🥇", "🥈", "🥉"]
 TAGESWECHSEL = 6
 WOCHENTAGE = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"]
@@ -33,12 +32,6 @@ def zahl(n):
 
 def uhrzeit(post):
     return post["zeit"][11:16]
-
-
-def nach_partytag(post):
-    """Uhrzeit so verschoben, dass 6 Uhr der Tagesbeginn ist (für früh/spät)."""
-    t = datetime.fromisoformat(post["zeit"]) - timedelta(hours=TAGESWECHSEL)
-    return t.time()
 
 
 def bericht(posts, montag):
@@ -81,6 +74,35 @@ def bericht(posts, montag):
     top = pro_person.most_common(3)
     zeilen.append("• Top 3: " + ", ".join(f"{MEDAILLEN[i]} {n} ({v})" for i, (n, v) in enumerate(top)))
 
+    # Ewige Bestenliste seit dem Start (bis Ende dieser Woche)
+    ewig = Counter()
+    for p in posts:
+        if p["woche"] <= woche:
+            ewig[p["person"]] += int(p["biere_gezaehlt"])
+    zeilen.append("• Ewige Bestenliste: " + ", ".join(
+        f"{MEDAILLEN[i]} {n} ({zahl(v)})" for i, (n, v) in enumerate(ewig.most_common(3))))
+
+    # Aufsteiger: größtes Plus gegenüber der Vorwoche
+    vor = Counter()
+    vorwoche_key = (montag - timedelta(days=7)).isoformat()
+    for p in posts:
+        if p["woche"] == vorwoche_key:
+            vor[p["person"]] += int(p["biere_gezaehlt"])
+    plus = {n: v - vor[n] for n, v in pro_person.items()}
+    if plus:
+        n, d = max(plus.items(), key=lambda x: (x[1], pro_person[x[0]]))
+        if d > 0:
+            zeilen.append(f"• 📈 Aufsteiger der Woche: {n} ({vor[n]} → {pro_person[n]}, +{d})")
+
+    # Serie: an den meisten verschiedenen Abenden dabei
+    abende = defaultdict(set)
+    for p in diese:
+        abende[p["person"]].add(p["partytag"])
+    am_meisten = max(len(t) for t in abende.values())
+    if am_meisten > 1:
+        namen = sorted(n for n, t in abende.items() if len(t) == am_meisten)
+        zeilen.append(f"• 🔥 Serie: {', '.join(namen)} – an {am_meisten} von 7 Abenden dabei")
+
     # Stärkster Abend
     pro_tag = Counter()
     label = {}
@@ -89,12 +111,6 @@ def bericht(posts, montag):
         label[p["partytag"]] = p["tag_label"]
     tag, menge = pro_tag.most_common(1)[0]
     zeilen.append(f"• Stärkster Abend: {label[tag]} mit {zahl(menge)} Bier")
-
-    # Frühstarter und Nachteule (nach Partytag: 6 Uhr = Tagesbeginn)
-    frueh = min(diese, key=nach_partytag)
-    spaet = max(diese, key=nach_partytag)
-    zeilen.append(f"• 🌅 Frühstarter: {frueh['person']} ({frueh['tag_label'][:2]} {uhrzeit(frueh)} Uhr)")
-    zeilen.append(f"• 🦉 Nachteule: {spaet['person']} ({spaet['tag_label'][:2]} {uhrzeit(spaet)} Uhr)")
 
     # Wer war dabei, wer ist neu
     leute = set(pro_person)
@@ -125,7 +141,6 @@ def bericht(posts, montag):
         zeilen.append(f"• ⏳ Bei dem Tempo (Ø {zahl(round(tempo))} pro Woche) ist die Viertelmillion "
                       f"im Jahr {ankunft.year} voll. Da geht noch was!")
 
-    zeilen += ["", f"Alle Zahlen: {SEITE}"]
     return "\n".join(zeilen)
 
 
