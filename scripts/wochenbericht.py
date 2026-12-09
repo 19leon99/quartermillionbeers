@@ -21,7 +21,7 @@ from zoneinfo import ZoneInfo
 
 ZIEL = 250_000
 MEILENSTEIN_ALLE = 500
-SERIE_ALLE = 5  # aktive Serie erwähnen bei 5, 10, 15 … Wochen am Stück
+SERIEN_TOP = 3  # aktive Tagesserie melden, wenn sie zu den Top 3 der längsten gehört
 MEDAILLEN = ["🥇", "🥈", "🥉"]
 TAGESWECHSEL = 6
 WOCHENTAGE = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"]
@@ -33,6 +33,65 @@ def zahl(n):
 
 def uhrzeit(post):
     return post["zeit"][11:16]
+
+
+def top3_wechsel(posts, woche, ewig):
+    """Meldung, wenn sich die ewige Top 3 gegenüber der Vorwoche verändert hat."""
+    vorher = Counter()
+    for p in posts:
+        if p["woche"] < woche:
+            vorher[p["person"]] += int(p["biere_gezaehlt"])
+    if not vorher:
+        return ""
+    alt = [n for n, _ in vorher.most_common(3)]
+    neu = [n for n, _ in ewig.most_common(3)]
+    if alt == neu:
+        return ""
+    teile = []
+    for platz, n in enumerate(neu, 1):
+        if n not in alt:
+            teile.append(f"{n} neu auf Platz {platz} ⬆️")
+        elif alt.index(n) + 1 != platz:
+            pfeil = "⬆️" if platz < alt.index(n) + 1 else "⬇️"
+            teile.append(f"{n} jetzt Platz {platz} {pfeil}")
+    for n in alt:
+        if n not in neu:
+            teile.append(f"{n} fliegt raus ⬇️")
+    return "• 🔄 *Wechsel in der ewigen Top 3:* " + ", ".join(teile)
+
+
+def tagesserien(posts, bis):
+    """Pro Person die längste Serie an Abenden am Stück und die aktuelle Serie bis `bis`."""
+    tage = defaultdict(set)
+    for p in posts:
+        t = date.fromisoformat(p["partytag"])
+        if t <= bis:
+            tage[p["person"]].add(t)
+    laengste, aktuell = {}, {}
+    for n, ts in tage.items():
+        beste = k = 0
+        vorher = None
+        for t in sorted(ts):
+            k = k + 1 if vorher and t - vorher == timedelta(days=1) else 1
+            beste = max(beste, k)
+            vorher = t
+        laengste[n] = beste
+        aktuell[n] = k if vorher == bis else 0  # läuft nur, wenn der letzte Abend der Sonntag war
+    return laengste, aktuell
+
+
+def aktive_serien(posts, sonntag):
+    """Meldung, wenn jemand aus den Top 3 der längsten Tagesserien seine Serie noch ausbaut."""
+    laengste, aktuell = tagesserien(posts, sonntag)
+    rangliste = sorted(laengste.items(), key=lambda x: -x[1])
+    grenze = rangliste[min(SERIEN_TOP, len(rangliste)) - 1][1] if rangliste else 0
+    zeilen = []
+    for n, k in sorted(aktuell.items(), key=lambda x: -x[1]):
+        if k >= 2 and k == laengste[n] and k >= grenze:
+            platz = 1 + sum(1 for m, v in laengste.items() if v > k)
+            zeilen.append(f"• 🔥 *Serie läuft:* {n} ist seit {k} Abenden am Stück dabei – "
+                          f"Platz {platz} der längsten Serien und noch nicht gerissen!")
+    return zeilen
 
 
 def bericht(posts, montag):
@@ -82,6 +141,7 @@ def bericht(posts, montag):
             ewig[p["person"]] += int(p["biere_gezaehlt"])
     zeilen.append("• Ewige Bestenliste: " + ", ".join(
         f"{MEDAILLEN[i]} {n} ({zahl(v)})" for i, (n, v) in enumerate(ewig.most_common(3))))
+    wechsel = top3_wechsel(posts, woche, ewig)
 
     # Aufsteiger: größtes Plus gegenüber der Vorwoche
     vor = Counter()
@@ -94,15 +154,6 @@ def bericht(posts, montag):
         n, d = max(plus.items(), key=lambda x: (x[1], pro_person[x[0]]))
         if d > 0:
             zeilen.append(f"• 📈 Aufsteiger der Woche: {n} ({vor[n]} → {pro_person[n]}, +{d})")
-
-    # Serie: an den meisten verschiedenen Abenden dabei
-    abende = defaultdict(set)
-    for p in diese:
-        abende[p["person"]].add(p["partytag"])
-    am_meisten = max(len(t) for t in abende.values())
-    if am_meisten > 1:
-        namen = sorted(n for n, t in abende.items() if len(t) == am_meisten)
-        zeilen.append(f"• 🗓️ Serie: {', '.join(namen)} – an {am_meisten} von 7 Abenden dabei")
 
     # Stärkster Abend
     pro_tag = Counter()
@@ -134,23 +185,12 @@ def bericht(posts, montag):
             zeilen.append(f"• 🏆 *Neuer Einzelrekord:* {n} mit {v} Bier an einem Abend ({label[t]}, "
                           f"bisher {alt_einzel})")
 
-    # --- Nur wenn es passiert: aktive Serien (Wochen am Stück dabei) -----
-    alle_wochen = sorted({p["woche"] for p in posts if p["woche"] <= woche}, reverse=True)
-    wochen_von = defaultdict(set)
-    for p in posts:
-        wochen_von[p["person"]].add(p["woche"])
-    serien = defaultdict(list)
-    for n in pro_person:
-        k = 0
-        for w in alle_wochen:
-            if w not in wochen_von[n]:
-                break
-            k += 1
-        if k % SERIE_ALLE == 0:
-            serien[k].append(n)
-    for k in sorted(serien, reverse=True):
-        seit = " (seit dem Start keine Woche verpasst)" if k == len(alle_wochen) else ""
-        zeilen.append(f"• 🔁 Aktive Serie: {', '.join(sorted(serien[k]))} – {k} Wochen am Stück dabei{seit}")
+    # --- Nur wenn es passiert: Wechsel in der ewigen Top 3 --------------
+    if wechsel:
+        zeilen.append(wechsel)
+
+    # --- Nur wenn es passiert: aktive Tagesserie unter den längsten ------
+    zeilen += aktive_serien(posts, sonntag)
 
     # Wer war dabei, wer ist neu
     leute = set(pro_person)
