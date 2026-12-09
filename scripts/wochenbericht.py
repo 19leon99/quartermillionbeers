@@ -21,6 +21,7 @@ from zoneinfo import ZoneInfo
 
 ZIEL = 250_000
 MEILENSTEIN_ALLE = 500
+SERIE_ALLE = 5  # aktive Serie erwähnen bei 5, 10, 15 … Wochen am Stück
 MEDAILLEN = ["🥇", "🥈", "🥉"]
 TAGESWECHSEL = 6
 WOCHENTAGE = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"]
@@ -101,7 +102,7 @@ def bericht(posts, montag):
     am_meisten = max(len(t) for t in abende.values())
     if am_meisten > 1:
         namen = sorted(n for n, t in abende.items() if len(t) == am_meisten)
-        zeilen.append(f"• 🔥 Serie: {', '.join(namen)} – an {am_meisten} von 7 Abenden dabei")
+        zeilen.append(f"• 🗓️ Serie: {', '.join(namen)} – an {am_meisten} von 7 Abenden dabei")
 
     # Stärkster Abend
     pro_tag = Counter()
@@ -111,6 +112,45 @@ def bericht(posts, montag):
         label[p["partytag"]] = p["tag_label"]
     tag, menge = pro_tag.most_common(1)[0]
     zeilen.append(f"• Stärkster Abend: {label[tag]} mit {zahl(menge)} Bier")
+
+    # --- Nur wenn es passiert: neue Tagesrekorde -------------------------
+    tage_vorher = Counter()
+    person_abend_vorher = Counter()
+    for p in posts:
+        if p["woche"] < woche:
+            tage_vorher[p["partytag"]] += int(p["biere_gezaehlt"])
+            person_abend_vorher[(p["person"], p["partytag"])] += int(p["biere_gezaehlt"])
+    if tage_vorher:
+        alt_rekord = max(tage_vorher.values())
+        if menge > alt_rekord:
+            zeilen.append(f"• 🏆 *Neuer Tagesrekord:* {label[tag]} mit {zahl(menge)} Bier "
+                          f"(bisher {zahl(alt_rekord)})")
+        person_abend = Counter()
+        for p in diese:
+            person_abend[(p["person"], p["partytag"])] += int(p["biere_gezaehlt"])
+        (n, t), v = person_abend.most_common(1)[0]
+        alt_einzel = max(person_abend_vorher.values())
+        if v > alt_einzel:
+            zeilen.append(f"• 🏆 *Neuer Einzelrekord:* {n} mit {v} Bier an einem Abend ({label[t]}, "
+                          f"bisher {alt_einzel})")
+
+    # --- Nur wenn es passiert: aktive Serien (Wochen am Stück dabei) -----
+    alle_wochen = sorted({p["woche"] for p in posts if p["woche"] <= woche}, reverse=True)
+    wochen_von = defaultdict(set)
+    for p in posts:
+        wochen_von[p["person"]].add(p["woche"])
+    serien = defaultdict(list)
+    for n in pro_person:
+        k = 0
+        for w in alle_wochen:
+            if w not in wochen_von[n]:
+                break
+            k += 1
+        if k % SERIE_ALLE == 0:
+            serien[k].append(n)
+    for k in sorted(serien, reverse=True):
+        seit = " (seit dem Start keine Woche verpasst)" if k == len(alle_wochen) else ""
+        zeilen.append(f"• 🔁 Aktive Serie: {', '.join(sorted(serien[k]))} – {k} Wochen am Stück dabei{seit}")
 
     # Wer war dabei, wer ist neu
     leute = set(pro_person)
