@@ -44,6 +44,9 @@ jobs:
           python scripts/build.py daten/posts.json index.html
           if [ -f daten/pruefen.md ]; then cat daten/pruefen.md >> "$GITHUB_STEP_SUMMARY"; fi
 
+      - name: Wochenrückblick für die WhatsApp-Gruppe
+        run: python scripts/wochenbericht.py daten/posts.json
+
       - name: Ergebnis speichern und Export wieder entfernen
         run: |
           git config user.name "github-actions"

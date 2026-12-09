@@ -14,6 +14,14 @@ Auswertung des Bier-Zählers der WhatsApp-Gruppe: https://19leon99.github.io/qua
 Was das Skript nicht eindeutig zuordnen konnte, steht in `daten/pruefen.md`
 (und in der Zusammenfassung des Actions-Laufs).
 
+## Wochenrückblick für die Gruppe
+
+In der Zusammenfassung jedes Actions-Laufs steht ganz unten ein
+**Wochenrückblick** der letzten abgeschlossenen Kalenderwoche (Mo–So, Bier bis
+6 Uhr früh zählt zum Vorabend) – mit dem Kopieren-Knopf im Kasten kopieren und
+in die WhatsApp-Gruppe schicken. Also montags den Export hochladen, dann passt
+die Woche. Eine bestimmte Woche lokal: `python scripts/wochenbericht.py daten/posts.json 2026-12-01`.
+
 ## Korrigierten Export hochladen
 
 Wenn im Export Fehler waren und du die `.txt` von Hand korrigiert hast:
@@ -41,4 +49,5 @@ In `daten/korrekturen.json` (wird bei jedem Lauf angewendet):
 - `daten/posts.json` – alle gezählten Bier-Posts
 - `scripts/update.py` – liest den Export und hängt neue Posts an
 - `scripts/build.py` – schreibt `posts.json` in die Website
+- `scripts/wochenbericht.py` – Wochenrückblick für die WhatsApp-Gruppe
 - `.github/workflows/update.yml` – der automatische Ablauf
