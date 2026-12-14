@@ -10712,19 +10712,6 @@
 "biere_gezaehlt": "1"
 },
 {
-"zeit": "2026-08-28T23:27",
-"partytag": "2026-08-28",
-"tag_label": "Fr 28.08.",
-"woche": "2026-08-24",
-"stunde": "23",
-"person": "Leo",
-"nummer": "1125",
-"biere_im_bild": "0",
-"nummer_korr": "1125",
-"bemerkung": "",
-"biere_gezaehlt": "1"
-},
-{
 "zeit": "2026-08-28T23:40",
 "partytag": "2026-08-28",
 "tag_label": "Fr 28.08.",
@@ -15639,19 +15626,6 @@
 "biere_gezaehlt": "1"
 },
 {
-"zeit": "2026-09-26T14:23",
-"partytag": "2026-09-26",
-"tag_label": "Sa 26.09.",
-"woche": "2026-09-21",
-"stunde": "14",
-"person": "Basti",
-"nummer": "1579",
-"biere_im_bild": "0",
-"nummer_korr": "1679",
-"bemerkung": "",
-"biere_gezaehlt": "1"
-},
-{
 "zeit": "2026-09-26T14:24",
 "partytag": "2026-09-26",
 "tag_label": "Sa 26.09.",
@@ -19134,19 +19108,6 @@
 "nummer_korr": "2060",
 "bemerkung": "",
 "biere_gezaehlt": "2"
-},
-{
-"zeit": "2026-10-10T22:34",
-"partytag": "2026-10-10",
-"tag_label": "Sa 10.10.",
-"woche": "2026-10-05",
-"stunde": "22",
-"person": "Philipp",
-"nummer": "1960",
-"biere_im_bild": "0",
-"nummer_korr": "2060",
-"bemerkung": "",
-"biere_gezaehlt": "1"
 },
 {
 "zeit": "2026-10-10T23:18",
@@ -24347,19 +24308,6 @@
 "nummer_korr": "2568",
 "bemerkung": "",
 "biere_gezaehlt": "1"
-},
-{
-"zeit": "2026-10-25T01:39",
-"partytag": "2026-10-24",
-"tag_label": "Sa 24.10.",
-"woche": "2026-10-19",
-"stunde": "1",
-"person": "Frido",
-"nummer": "2370",
-"biere_im_bild": "0",
-"nummer_korr": "2570",
-"bemerkung": "",
-"biere_gezaehlt": "2"
 },
 {
 "zeit": "2026-10-25T01:40",
@@ -34723,19 +34671,6 @@
 "biere_gezaehlt": "1"
 },
 {
-"zeit": "2026-11-19T12:25",
-"partytag": "2026-11-19",
-"tag_label": "Do 19.11.",
-"woche": "2026-11-16",
-"stunde": "12",
-"person": "Leon",
-"nummer": "3472",
-"biere_im_bild": "0",
-"nummer_korr": "3472",
-"bemerkung": "",
-"biere_gezaehlt": "1"
-},
-{
 "zeit": "2026-11-19T13:04",
 "partytag": "2026-11-19",
 "tag_label": "Do 19.11.",
@@ -36998,19 +36933,6 @@
 "biere_gezaehlt": "1"
 },
 {
-"zeit": "2026-11-22T00:14",
-"partytag": "2026-11-21",
-"tag_label": "Sa 21.11.",
-"woche": "2026-11-16",
-"stunde": "0",
-"person": "Ruff",
-"nummer": "3647",
-"biere_im_bild": "1",
-"nummer_korr": "3651",
-"bemerkung": "Nummer schon vergeben (gepostet 3647)",
-"biere_gezaehlt": "1"
-},
-{
 "zeit": "2026-11-22T00:28",
 "partytag": "2026-11-21",
 "tag_label": "Sa 21.11.",
@@ -37018,7 +36940,7 @@
 "stunde": "0",
 "person": "Philipp",
 "nummer": "3652",
-"biere_im_bild": "1",
+"biere_im_bild": "2",
 "nummer_korr": "3652",
 "bemerkung": "",
 "biere_gezaehlt": "1"
@@ -44070,19 +43992,6 @@
 "biere_gezaehlt": "1"
 },
 {
-"zeit": "2026-12-03T19:16",
-"partytag": "2026-12-03",
-"tag_label": "Do 03.12.",
-"woche": "2026-11-30",
-"stunde": "19",
-"person": "Luca N",
-"nummer": "4203",
-"biere_im_bild": "0",
-"nummer_korr": "4203",
-"bemerkung": "",
-"biere_gezaehlt": "1"
-},
-{
 "zeit": "2026-12-03T19:19",
 "partytag": "2026-12-03",
 "tag_label": "Do 03.12.",
@@ -44447,19 +44356,6 @@
 "biere_gezaehlt": "1"
 },
 {
-"zeit": "2026-12-03T22:17",
-"partytag": "2026-12-03",
-"tag_label": "Do 03.12.",
-"woche": "2026-11-30",
-"stunde": "22",
-"person": "Luca N",
-"nummer": "4230",
-"biere_im_bild": "1",
-"nummer_korr": "4232",
-"bemerkung": "Nummer schon vergeben (gepostet 4230)",
-"biere_gezaehlt": "1"
-},
-{
 "zeit": "2026-12-03T22:19",
 "partytag": "2026-12-03",
 "tag_label": "Do 03.12.",
@@ -44467,7 +44363,7 @@
 "stunde": "22",
 "person": "Julian",
 "nummer": "4232",
-"biere_im_bild": "0",
+"biere_im_bild": "1",
 "nummer_korr": "4232",
 "bemerkung": "",
 "biere_gezaehlt": "1"
@@ -44850,19 +44746,6 @@
 "biere_gezaehlt": "1"
 },
 {
-"zeit": "2026-12-04T19:36",
-"partytag": "2026-12-04",
-"tag_label": "Fr 04.12.",
-"woche": "2026-11-30",
-"stunde": "19",
-"person": "Leon",
-"nummer": "4259",
-"biere_im_bild": "1",
-"nummer_korr": "4263",
-"bemerkung": "Nummer schon vergeben (gepostet 4259)",
-"biere_gezaehlt": "1"
-},
-{
 "zeit": "2026-12-04T19:48",
 "partytag": "2026-12-04",
 "tag_label": "Fr 04.12.",
@@ -44870,7 +44753,7 @@
 "stunde": "19",
 "person": "TD",
 "nummer": "4263",
-"biere_im_bild": "0",
+"biere_im_bild": "1",
 "nummer_korr": "4263",
 "bemerkung": "",
 "biere_gezaehlt": "1"
@@ -45154,22 +45037,9 @@
 "tag_label": "Fr 04.12.",
 "woche": "2026-11-30",
 "stunde": "21",
-"person": "Leon",
-"nummer": "4284",
-"biere_im_bild": "1",
-"nummer_korr": "4286",
-"bemerkung": "Nummer schon vergeben (gepostet 4284)",
-"biere_gezaehlt": "1"
-},
-{
-"zeit": "2026-12-04T21:21",
-"partytag": "2026-12-04",
-"tag_label": "Fr 04.12.",
-"woche": "2026-11-30",
-"stunde": "21",
 "person": "Moritz",
 "nummer": "4286",
-"biere_im_bild": "0",
+"biere_im_bild": "1",
 "nummer_korr": "4286",
 "bemerkung": "",
 "biere_gezaehlt": "1"
@@ -49608,19 +49478,6 @@
 "biere_gezaehlt": "1"
 },
 {
-"zeit": "2026-12-10T22:53",
-"partytag": "2026-12-10",
-"tag_label": "Do 10.12.",
-"woche": "2026-12-07",
-"stunde": "22",
-"person": "Lasse",
-"nummer": "4586",
-"biere_im_bild": "1",
-"nummer_korr": "4599",
-"bemerkung": "Nummer schon vergeben (gepostet 4586)",
-"biere_gezaehlt": "1"
-},
-{
 "zeit": "2026-12-10T23:23",
 "partytag": "2026-12-10",
 "tag_label": "Do 10.12.",
@@ -49628,7 +49485,7 @@
 "stunde": "23",
 "person": "Tim",
 "nummer": "4599",
-"biere_im_bild": "0",
+"biere_im_bild": "1",
 "nummer_korr": "4599",
 "bemerkung": "",
 "biere_gezaehlt": "1"
@@ -50250,19 +50107,6 @@
 "tag_label": "Fr 11.12.",
 "woche": "2026-12-07",
 "stunde": "20",
-"person": "Tim",
-"nummer": "4644",
-"biere_im_bild": "0",
-"nummer_korr": "4644",
-"bemerkung": "",
-"biere_gezaehlt": "1"
-},
-{
-"zeit": "2026-12-11T20:28",
-"partytag": "2026-12-11",
-"tag_label": "Fr 11.12.",
-"woche": "2026-12-07",
-"stunde": "20",
 "person": "Jakob",
 "nummer": "4645",
 "biere_im_bild": "1",
@@ -50368,21 +50212,8 @@
 "woche": "2026-12-07",
 "stunde": "20",
 "person": "Leon",
-"nummer": "4643",
-"biere_im_bild": "1",
-"nummer_korr": "4652",
-"bemerkung": "Nummer schon vergeben (gepostet 4643)",
-"biere_gezaehlt": "1"
-},
-{
-"zeit": "2026-12-11T20:52",
-"partytag": "2026-12-11",
-"tag_label": "Fr 11.12.",
-"woche": "2026-12-07",
-"stunde": "20",
-"person": "Leon",
 "nummer": "4652",
-"biere_im_bild": "0",
+"biere_im_bild": "1",
 "nummer_korr": "4652",
 "bemerkung": "",
 "biere_gezaehlt": "1"
@@ -50401,19 +50232,6 @@
 "biere_gezaehlt": "1"
 },
 {
-"zeit": "2026-12-11T20:59",
-"partytag": "2026-12-11",
-"tag_label": "Fr 11.12.",
-"woche": "2026-12-07",
-"stunde": "20",
-"person": "Manuel",
-"nummer": "4645",
-"biere_im_bild": "1",
-"nummer_korr": "4654",
-"bemerkung": "Nummer schon vergeben (gepostet 4645)",
-"biere_gezaehlt": "1"
-},
-{
 "zeit": "2026-12-11T21:00",
 "partytag": "2026-12-11",
 "tag_label": "Fr 11.12.",
@@ -50421,22 +50239,9 @@
 "stunde": "21",
 "person": "Manuel",
 "nummer": "4654",
-"biere_im_bild": "0",
+"biere_im_bild": "1",
 "nummer_korr": "4654",
 "bemerkung": "",
-"biere_gezaehlt": "1"
-},
-{
-"zeit": "2026-12-11T21:00",
-"partytag": "2026-12-11",
-"tag_label": "Fr 11.12.",
-"woche": "2026-12-07",
-"stunde": "21",
-"person": "Philipp",
-"nummer": "4649",
-"biere_im_bild": "1",
-"nummer_korr": "4655",
-"bemerkung": "Nummer schon vergeben (gepostet 4649)",
 "biere_gezaehlt": "1"
 },
 {
@@ -50447,7 +50252,7 @@
 "stunde": "21",
 "person": "Mika",
 "nummer": "4655",
-"biere_im_bild": "0",
+"biere_im_bild": "1",
 "nummer_korr": "4655",
 "bemerkung": "",
 "biere_gezaehlt": "1"
@@ -50531,19 +50336,6 @@
 "biere_gezaehlt": "1"
 },
 {
-"zeit": "2026-12-11T21:24",
-"partytag": "2026-12-11",
-"tag_label": "Fr 11.12.",
-"woche": "2026-12-07",
-"stunde": "21",
-"person": "Manuel",
-"nummer": "4654",
-"biere_im_bild": "1",
-"nummer_korr": "4662",
-"bemerkung": "Nummer schon vergeben (gepostet 4654)",
-"biere_gezaehlt": "1"
-},
-{
 "zeit": "2026-12-11T21:26",
 "partytag": "2026-12-11",
 "tag_label": "Fr 11.12.",
@@ -50551,7 +50343,7 @@
 "stunde": "21",
 "person": "Manuel",
 "nummer": "4662",
-"biere_im_bild": "0",
+"biere_im_bild": "1",
 "nummer_korr": "4662",
 "bemerkung": "",
 "biere_gezaehlt": "1"
@@ -50596,19 +50388,6 @@
 "biere_gezaehlt": "1"
 },
 {
-"zeit": "2026-12-11T21:34",
-"partytag": "2026-12-11",
-"tag_label": "Fr 11.12.",
-"woche": "2026-12-07",
-"stunde": "21",
-"person": "Philipp",
-"nummer": "4656",
-"biere_im_bild": "1",
-"nummer_korr": "4666",
-"bemerkung": "Nummer schon vergeben (gepostet 4656)",
-"biere_gezaehlt": "1"
-},
-{
 "zeit": "2026-12-11T21:35",
 "partytag": "2026-12-11",
 "tag_label": "Fr 11.12.",
@@ -50616,7 +50395,7 @@
 "stunde": "21",
 "person": "Philipp",
 "nummer": "4666",
-"biere_im_bild": "0",
+"biere_im_bild": "1",
 "nummer_korr": "4666",
 "bemerkung": "",
 "biere_gezaehlt": "1"
@@ -50679,22 +50458,9 @@
 "tag_label": "Fr 11.12.",
 "woche": "2026-12-07",
 "stunde": "21",
-"person": "Manuel",
-"nummer": "4662",
-"biere_im_bild": "1",
-"nummer_korr": "4671",
-"bemerkung": "Nummer schon vergeben (gepostet 4662)",
-"biere_gezaehlt": "1"
-},
-{
-"zeit": "2026-12-11T21:39",
-"partytag": "2026-12-11",
-"tag_label": "Fr 11.12.",
-"woche": "2026-12-07",
-"stunde": "21",
 "person": "Tim",
 "nummer": "4671",
-"biere_im_bild": "0",
+"biere_im_bild": "1",
 "nummer_korr": "4671",
 "bemerkung": "",
 "biere_gezaehlt": "1"
@@ -50739,19 +50505,6 @@
 "biere_gezaehlt": "1"
 },
 {
-"zeit": "2026-12-11T21:50",
-"partytag": "2026-12-11",
-"tag_label": "Fr 11.12.",
-"woche": "2026-12-07",
-"stunde": "21",
-"person": "Manuel",
-"nummer": "4671",
-"biere_im_bild": "1",
-"nummer_korr": "4675",
-"bemerkung": "Nummer schon vergeben (gepostet 4671)",
-"biere_gezaehlt": "1"
-},
-{
 "zeit": "2026-12-11T21:57",
 "partytag": "2026-12-11",
 "tag_label": "Fr 11.12.",
@@ -50759,7 +50512,7 @@
 "stunde": "21",
 "person": "Tim",
 "nummer": "4675",
-"biere_im_bild": "0",
+"biere_im_bild": "1",
 "nummer_korr": "4675",
 "bemerkung": "",
 "biere_gezaehlt": "1"
@@ -50798,22 +50551,9 @@
 "stunde": "22",
 "person": "Manuel",
 "nummer": "4676",
-"biere_im_bild": "-1",
-"nummer_korr": "4676",
-"bemerkung": "Gruppe setzt den Zähler auf 4676 zurück",
-"biere_gezaehlt": "1"
-},
-{
-"zeit": "2026-12-11T22:16",
-"partytag": "2026-12-11",
-"tag_label": "Fr 11.12.",
-"woche": "2026-12-07",
-"stunde": "22",
-"person": "Manuel",
-"nummer": "4676",
-"biere_im_bild": "0",
-"nummer_korr": "4676",
-"bemerkung": "",
+"biere_im_bild": "1",
+"nummer_korr": "4678",
+"bemerkung": "Nummer schon vergeben (gepostet 4676)",
 "biere_gezaehlt": "1"
 },
 {
@@ -50824,10 +50564,10 @@
 "stunde": "22",
 "person": "Jakob",
 "nummer": "4679",
-"biere_im_bild": "3",
+"biere_im_bild": "1",
 "nummer_korr": "4679",
 "bemerkung": "",
-"biere_gezaehlt": "3"
+"biere_gezaehlt": "1"
 },
 {
 "zeit": "2026-12-11T22:20",
@@ -50908,19 +50648,6 @@
 "biere_gezaehlt": "1"
 },
 {
-"zeit": "2026-12-11T22:35",
-"partytag": "2026-12-11",
-"tag_label": "Fr 11.12.",
-"woche": "2026-12-07",
-"stunde": "22",
-"person": "Leon",
-"nummer": "4674",
-"biere_im_bild": "1",
-"nummer_korr": "4685",
-"bemerkung": "Nummer schon vergeben (gepostet 4674)",
-"biere_gezaehlt": "1"
-},
-{
 "zeit": "2026-12-11T22:40",
 "partytag": "2026-12-11",
 "tag_label": "Fr 11.12.",
@@ -50928,7 +50655,7 @@
 "stunde": "22",
 "person": "Tim",
 "nummer": "4685",
-"biere_im_bild": "0",
+"biere_im_bild": "1",
 "nummer_korr": "4685",
 "bemerkung": "",
 "biere_gezaehlt": "1"
@@ -51057,21 +50784,8 @@
 "woche": "2026-12-07",
 "stunde": "23",
 "person": "Manuel",
-"nummer": "4688",
-"biere_im_bild": "1",
-"nummer_korr": "4691",
-"bemerkung": "Nummer schon vergeben (gepostet 4688)",
-"biere_gezaehlt": "1"
-},
-{
-"zeit": "2026-12-11T23:09",
-"partytag": "2026-12-11",
-"tag_label": "Fr 11.12.",
-"woche": "2026-12-07",
-"stunde": "23",
-"person": "Manuel",
 "nummer": "4691",
-"biere_im_bild": "0",
+"biere_im_bild": "1",
 "nummer_korr": "4691",
 "bemerkung": "",
 "biere_gezaehlt": "1"
@@ -51293,19 +51007,6 @@
 "person": "Manuel",
 "nummer": "4710",
 "biere_im_bild": "1",
-"nummer_korr": "4710",
-"bemerkung": "",
-"biere_gezaehlt": "1"
-},
-{
-"zeit": "2026-12-12T00:28",
-"partytag": "2026-12-11",
-"tag_label": "Fr 11.12.",
-"woche": "2026-12-07",
-"stunde": "0",
-"person": "Manuel",
-"nummer": "4710",
-"biere_im_bild": "0",
 "nummer_korr": "4710",
 "bemerkung": "",
 "biere_gezaehlt": "1"
@@ -51779,19 +51480,6 @@
 "biere_gezaehlt": "1"
 },
 {
-"zeit": "2026-12-12T15:50",
-"partytag": "2026-12-12",
-"tag_label": "Sa 12.12.",
-"woche": "2026-12-07",
-"stunde": "15",
-"person": "Luca K",
-"nummer": "4749",
-"biere_im_bild": "1",
-"nummer_korr": "4751",
-"bemerkung": "Nummer schon vergeben (gepostet 4749)",
-"biere_gezaehlt": "1"
-},
-{
 "zeit": "2026-12-12T16:03",
 "partytag": "2026-12-12",
 "tag_label": "Sa 12.12.",
@@ -51799,7 +51487,7 @@
 "stunde": "16",
 "person": "Willi",
 "nummer": "4751",
-"biere_im_bild": "0",
+"biere_im_bild": "1",
 "nummer_korr": "4751",
 "bemerkung": "",
 "biere_gezaehlt": "1"
@@ -51865,19 +51553,6 @@
 "person": "Luca K",
 "nummer": "4756",
 "biere_im_bild": "1",
-"nummer_korr": "4756",
-"bemerkung": "",
-"biere_gezaehlt": "1"
-},
-{
-"zeit": "2026-12-12T16:34",
-"partytag": "2026-12-12",
-"tag_label": "Sa 12.12.",
-"woche": "2026-12-07",
-"stunde": "16",
-"person": "Luca K",
-"nummer": "4756",
-"biere_im_bild": "0",
 "nummer_korr": "4756",
 "bemerkung": "",
 "biere_gezaehlt": "1"
@@ -52052,19 +51727,6 @@
 "biere_gezaehlt": "1"
 },
 {
-"zeit": "2026-12-12T17:18",
-"partytag": "2026-12-12",
-"tag_label": "Sa 12.12.",
-"woche": "2026-12-07",
-"stunde": "17",
-"person": "Luca K",
-"nummer": "4771",
-"biere_im_bild": "1",
-"nummer_korr": "4773",
-"bemerkung": "Nummer schon vergeben (gepostet 4771)",
-"biere_gezaehlt": "1"
-},
-{
 "zeit": "2026-12-12T17:23",
 "partytag": "2026-12-12",
 "tag_label": "Sa 12.12.",
@@ -52072,7 +51734,7 @@
 "stunde": "17",
 "person": "Mika",
 "nummer": "4773",
-"biere_im_bild": "0",
+"biere_im_bild": "1",
 "nummer_korr": "4773",
 "bemerkung": "",
 "biere_gezaehlt": "1"
@@ -52234,19 +51896,6 @@
 "biere_gezaehlt": "1"
 },
 {
-"zeit": "2026-12-12T19:02",
-"partytag": "2026-12-12",
-"tag_label": "Sa 12.12.",
-"woche": "2026-12-07",
-"stunde": "19",
-"person": "Luca K",
-"nummer": "4780",
-"biere_im_bild": "1",
-"nummer_korr": "4786",
-"bemerkung": "Nummer schon vergeben (gepostet 4780)",
-"biere_gezaehlt": "1"
-},
-{
 "zeit": "2026-12-12T19:17",
 "partytag": "2026-12-12",
 "tag_label": "Sa 12.12.",
@@ -52254,7 +51903,7 @@
 "stunde": "19",
 "person": "Christian",
 "nummer": "4786",
-"biere_im_bild": "0",
+"biere_im_bild": "1",
 "nummer_korr": "4786",
 "bemerkung": "",
 "biere_gezaehlt": "1"
@@ -52429,19 +52078,6 @@
 "biere_gezaehlt": "1"
 },
 {
-"zeit": "2026-12-12T21:43",
-"partytag": "2026-12-12",
-"tag_label": "Sa 12.12.",
-"woche": "2026-12-07",
-"stunde": "21",
-"person": "Lasse",
-"nummer": "4791",
-"biere_im_bild": "1",
-"nummer_korr": "4798",
-"bemerkung": "Nummer schon vergeben (gepostet 4791)",
-"biere_gezaehlt": "1"
-},
-{
 "zeit": "2026-12-12T21:51",
 "partytag": "2026-12-12",
 "tag_label": "Sa 12.12.",
@@ -52449,7 +52085,7 @@
 "stunde": "21",
 "person": "Christian",
 "nummer": "4798",
-"biere_im_bild": "0",
+"biere_im_bild": "1",
 "nummer_korr": "4798",
 "bemerkung": "",
 "biere_gezaehlt": "1"
@@ -52879,19 +52515,6 @@
 "person": "Lasse",
 "nummer": "4832",
 "biere_im_bild": "1",
-"nummer_korr": "4832",
-"bemerkung": "",
-"biere_gezaehlt": "1"
-},
-{
-"zeit": "2026-12-13T18:24",
-"partytag": "2026-12-13",
-"tag_label": "So 13.12.",
-"woche": "2026-12-07",
-"stunde": "18",
-"person": "Lasse",
-"nummer": "4832",
-"biere_im_bild": "0",
 "nummer_korr": "4832",
 "bemerkung": "",
 "biere_gezaehlt": "1"

@@ -156,10 +156,12 @@ def zu_posts(nachrichten):
             vorab = text_vorab.pop(n["absender"], None)
             if not nummern and not plus and vorab and n["zeit"] - vorab[0] <= timedelta(minutes=2):
                 nummern, plus = vorab[1]
-            # doppelt geschicktes Bild (gleiche Person, gleiche Nummer, < 2 Min.)
+            # doppelt geschicktes Bild: gleiche Person, gleiche Nummer wie ihr
+            # eigenes letztes Bild, auch wenn bis zu 6 Std. dazwischen liegen
+            # (länger nicht: beim 100er-Fehler kam dieselbe Nummer Tage später nochmal)
             vorher = letzter_von.get(n["absender"])
             if (vorher and nummern and vorher["nummern"] == nummern
-                    and n["zeit"] - vorher["zeit"] <= timedelta(minutes=2)):
+                    and n["zeit"] - vorher["zeit"] <= timedelta(hours=6)):
                 continue
             post = {"zeit": n["zeit"], "absender": n["absender"], "text": n["text"],
                     "nummern": nummern, "plus": plus}

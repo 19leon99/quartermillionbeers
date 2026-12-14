@@ -1,5 +1,8 @@
 # Zu prüfen (letztes Update)
 
+- 2026-12-06T00:23 · Julian · „4432“ → Zählersprung von 4441 auf 4432
+- 2026-12-06T00:38 · Philipp · „“ → Bild ohne Nummer, nicht gezählt
+- 2026-12-06T22:05 · Philipp · „“ → Bild ohne Nummer, nicht gezählt
 - 2026-12-10T20:18 · Philipp · „5470“ → Nummer passt nicht (gepostet 5470), als 1 Bier gezählt
 - 2026-12-10T20:31 · Tim · „5471“ → Nummer passt nicht (gepostet 5471), als 1 Bier gezählt
 - 2026-12-11T19:10 · Sensor · „In Erbach gibt's die Quarter Million Beers Challenge auch no“ → Bild ohne Nummer, nicht gezählt
