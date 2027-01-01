@@ -1,4 +1,24 @@
 # Zu prüfen (letztes Update)
 
-- 2026-12-30T20:38 · Icke · „Als wie viel zählt das“ → Bild ohne Nummer, nicht gezählt
-- 2026-12-30T20:38 · Icke · „Als wie viel zählt das“ → Bild ohne Nummer, nicht gezählt
+- 2026-12-31T13:37 · Mika · „6392“ → Zählersprung von 6397 auf 6392
+- 2026-12-31T22:01 · Philipp · „8618“ → Nummer passt nicht (gepostet 8618), als 1 Bier gezählt
+- 2026-12-31T22:20 · Leon · „6542“ → Zählersprung von 6532 auf 6542
+- 2026-12-31T22:23 · Rentschi · „6533“ → Zählersprung von 6542 auf 6533
+- 2026-12-31T22:38 · Mika · „6533“ → Zählersprung von 6542 auf 6533
+- 2026-12-31T22:40 · Leon · „6545“ → Zählersprung von 6534 auf 6545
+- 2026-12-31T22:42 · Leo · „6536“ → Zählersprung von 6545 auf 6536
+- 2026-12-31T23:14 · Icke · „6558“ → Zählersprung von 6566 auf 6558
+- 2026-12-31T23:19 · Willi · „6571“ → Zählersprung von 6560 auf 6571
+- 2026-12-31T23:19 · Kevin · „6561“ → Zählersprung von 6571 auf 6561
+- 2027-01-01T00:20 · Mika · „6504“ → Zählersprung von 6585 auf 6604
+- 2027-01-01T00:23 · Mika · „6533“ → Zählersprung von 6604 auf 6633
+- 2027-01-01T00:29 · Luca N · „6586“ → Nummer passt nicht (gepostet 6586), als 1 Bier gezählt
+- 2027-01-01T00:32 · Lasse · „6587“ → Nummer passt nicht (gepostet 6587), als 1 Bier gezählt
+- 2027-01-01T00:34 · Basti · „6588“ → Nummer passt nicht (gepostet 6588), als 1 Bier gezählt
+- 2027-01-01T00:34 · Icke · „6589“ → Nummer passt nicht (gepostet 6589), als 1 Bier gezählt
+- 2027-01-01T00:35 · Felix · „6590“ → Nummer passt nicht (gepostet 6590), als 1 Bier gezählt
+- 2027-01-01T00:35 · Willi · „6591“ → Nummer passt nicht (gepostet 6591), als 1 Bier gezählt
+- 2027-01-01T00:38 · Rentschi · „6592“ → Nummer passt nicht (gepostet 6592), als 1 Bier gezählt
+- 2027-01-01T00:39 · Jan · „6593“ → Nummer passt nicht (gepostet 6593), als 1 Bier gezählt
+- 2027-01-01T00:39 · Luca N · „6594“ → Nummer passt nicht (gepostet 6594), als 1 Bier gezählt
+- 2027-01-01T00:43 · Leon · „6595“ → Zählersprung von 6634 auf 6595
